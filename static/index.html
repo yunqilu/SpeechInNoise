@@ -3,94 +3,144 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speech-in-Noise Test · Stanford</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="vars.css">
-    <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="playback.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto">
+    <link rel="stylesheet" href="start.css">
     <script type="text/javascript" src="audio.js"></script>
     <script type="text/javascript" src="index.js"></script>
   </head>
-  <body>
-    <div id="content">
-    <div id="instructions">
-      Below, enter the username given to you. Before pressing the button to
-      start, make sure that you are ready to listen to sound from the device.
-      To begin listening, press the play button to start the test. You may only
-      listen to the playback once.
-      <br><br>
-      The test will consist of listening to a sentence spoken above background
-      noise you might hear in a restaurant. The goal is to understand the
-      sentence said by the main person speaking. After the audio clip finishes,
-      the microphone will turn green and remove the cross, indicating that you
-      should say the sentence that you heard in the clip. Green volume bars
-      above the microphone indicate the input volume.
-      <br><br>
-      When you are done recording, press the "Next Audio" button to play the
-      next clip. The recording will end automatically after 5 seconds of
-      silence.
-      <br><br>
-      Examples of the audio have been included below.
-    </div>
-    <div id="samples">
-      <div>
-        Easier
-        <button class="playback-interface load"
-            data-src="audio/quick/en-List01Sentence01.wav"></button>
+  <body class="start-page">
+    <header class="topbar">
+      <div class="brand">
+        <img class="org-icon" alt="Stanford" />
+        <div class="brand-text">
+          <span class="brand-org">Stanford</span>
+          <span class="brand-name">Speech-in-Noise Test</span>
+        </div>
       </div>
-      <div>
-        Harder
-        <button class="playback-interface load"
-            data-src="audio/quick/en-List01Sentence05.wav"></button>
-      </div>
-    </div>
-    <div class="mic-test">
-        Mic input level:<br>
-        <div class="sound-dot"></div>
-        <div class="sound-dot"></div>
-        <div class="sound-dot"></div>
-        <div id="mic-debug"></div>
-    </div>
-    <form action="javascript:;" onsubmit="claim_username()" class="userbox"
-        autocomplete="off">
-      <label for="language">Language:</label>
-      <select id="language">
-        <option value="all">All</option>
-      </select>
-      <br>
-      <label for="project">Select project:</label>
-      <select id="project">
-        <option value="null">Default</option>
-      </select>
-      <br>
-      <label for="list">Select list:</label>
-      <select id="list">
-        <option value="null">Default</option>
-      </select>
-      <br>
-      Store audio data: <input type="checkbox" id="storage" checked />
-      <br><br>
-      <!-- lpignore is for lastpass because they ignore autocomplete -->
-      <input type="text" id="username" onkeyup="check_username()"
-             data-lpignore="true" /><!--
-      --><!--<input type="submit" id="submit" value="start pitch test"
+      <a href="#" id="results">Results</a>
+    </header>
+
+    <main id="content">
+      <!-- Left: what the listener will do, and the two example clips -->
+      <section class="panel guide">
+        <h1>Before you begin</h1>
+        <ol id="instructions">
+          <li>
+            Below, enter the username given to you. Before pressing the button
+            to start, make sure that you are ready to listen to sound from the
+            device. To begin listening, press the play button to start the
+            test. You may only listen to the playback once.
+          </li>
+          <li>
+            The test will consist of listening to a sentence spoken above
+            background noise you might hear in a restaurant. The goal is to
+            understand the sentence said by the main person speaking. After the
+            audio clip finishes, the microphone will turn green and remove the
+            cross, indicating that you should say the sentence that you heard
+            in the clip. Green volume bars above the microphone indicate the
+            input volume.
+          </li>
+          <li>
+            When you are done recording, press the "Next Audio" button to play
+            the next clip. The recording will end automatically after 5 seconds
+            of silence.
+          </li>
+          <li>Examples of the audio have been included below.</li>
+        </ol>
+
+        <div id="samples">
+          <div class="sample">
+            <button class="playback-interface load" type="button"
+                aria-label="Play the easier example"
+                data-src="audio/quick/en-List01Sentence01.wav"></button>
+            <div class="sample-text">
+              <span class="sample-title">Easier</span>
+              <span class="sample-sub">Example clip</span>
+            </div>
+          </div>
+          <div class="sample">
+            <button class="playback-interface load" type="button"
+                aria-label="Play the harder example"
+                data-src="audio/quick/en-List01Sentence05.wav"></button>
+            <div class="sample-text">
+              <span class="sample-title">Harder</span>
+              <span class="sample-sub">Example clip</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: set up and start the session -->
+      <section class="panel setup">
+        <h2>Start a session</h2>
+
+        <div class="mic-test">
+          <span class="field-label">Mic input level</span>
+          <div class="meter" aria-hidden="true">
+            <div class="sound-dot"></div>
+            <div class="sound-dot"></div>
+            <div class="sound-dot"></div>
+          </div>
+          <div id="mic-debug"></div>
+        </div>
+
+        <form action="javascript:;" onsubmit="claim_username()" class="userbox"
+            autocomplete="off">
+          <div class="fields">
+            <div class="field">
+              <label for="language">Language</label>
+              <select id="language">
+                <option value="all">All</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="project">Project</label>
+              <select id="project">
+                <option value="null">Default</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="list">List</label>
+              <select id="list">
+                <option value="null">Default</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Session type</span>
+            <div class="segmented" role="radiogroup" aria-label="Session type">
+              <input type="radio" id="prepilot" name="test-type" checked />
+              <label for="prepilot">prepilot</label>
+              <input type="radio" id="pilot" name="test-type" />
+              <label for="pilot">pilot</label>
+              <input type="radio" id="patient" name="test-type" />
+              <label for="patient">patient</label>
+            </div>
+          </div>
+
+          <!-- index.js rewrites the text right before the checkbox -->
+          <label class="toggle" for="storage">Store audio data: <input type="checkbox" id="storage" checked /><span class="switch" aria-hidden="true"></span></label>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <!-- lpignore is for lastpass because they ignore autocomplete -->
+            <input type="text" id="username" onkeyup="check_username()"
+                   data-lpignore="true" spellcheck="false"
+                   placeholder="The username given to you" />
+            <span id="username-status" aria-live="polite"></span>
+          </div>
+          <!--<input type="submit" id="submit" value="start pitch test"
                 disabled />
-      --><input type="submit" id="submit" value="start hearing test" disabled />
-      <span id="username-status"></span>
-      <input type="radio" id="prepilot" name="test-type" checked />
-      <label for="prepilot">prepilot</label>
-      <span class="h-radio-spacer"></span>
-      <input type="radio" id="pilot" name="test-type" />
-      <label for="pilot">pilot</label>
-      <span class="h-radio-spacer"></span>
-      <input type="radio" id="patient" name="test-type" />
-      <label for="patient">patient</label>
-    </form>
-    <img class="org-icon" />
-    <br><br>
-    <a href="#" id="results">
-      Results
-    </a>
-  </div>
+          --><input type="submit" id="submit" value="Start hearing test" disabled />
+        </form>
+      </section>
+    </main>
+
   </body>
 </html>
-
