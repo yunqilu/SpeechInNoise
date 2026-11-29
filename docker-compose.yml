@@ -1,0 +1,24 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        WITH_WHISPER: "${WITH_WHISPER:-0}"
+    image: speechinnoise:web
+    ports:
+      - "8000:8000"
+    volumes:
+      - sin-data:/data          # local.db + recordings survive restarts
+
+  test:
+    build:
+      context: .
+      target: test
+      args:
+        WITH_WHISPER: "${WITH_WHISPER:-0}"
+    image: speechinnoise:test
+    profiles: ["test"]          # only runs with `docker compose run test`
+
+volumes:
+  sin-data:

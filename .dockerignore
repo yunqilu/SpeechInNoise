@@ -1,0 +1,34 @@
+# Never bake subject data, databases, recordings or keys into an image
+# (see CLAUDE.md "Never").
+*.db
+*.dba
+uploads/
+consent_form_uploads/
+secret_key
+secret_key_google_text_to_speech
+experiments_log.txt
+experiments*/
+Clean_ASR_SubjectTracking_*.csv
+rater_summary.csv
+quicksin_results.csv
+*.wav
+*.mp3
+!EnglishPrompt.wav
+static/audio/
+
+# Repo / editor / build junk
+# (.git stays in: audio.py records the commit hash in the database.)
+.github/
+.vscode/
+.claude/
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+*.log
+junk*
+nohup.out
+exp*/
+results/
+model_comparison/
